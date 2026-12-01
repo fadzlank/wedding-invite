@@ -176,6 +176,12 @@
   .cv-to,.cv-open,.cv-label,.cv-names{transition:opacity .6s ease}
   .opening .cv-to,.opening .cv-open{opacity:0}
   .opening .cv-label,.opening .cv-names{opacity:0;transition-delay:1.6s}
+  /* envelope text: bolder + stronger shadow so it reads over the painting */
+  .cv-label{font-weight:700;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
+  .cv-names{font-size:50px;text-shadow:0 2px 3px rgba(0,0,0,.75),0 0 20px rgba(0,0,0,.6);-webkit-text-stroke:.6px #fff}
+  .cv-to{font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
+  .cv-to b{font-weight:700;font-size:26px}
+  .cv-open{font-weight:700;background:rgba(0,0,0,.35);border-color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
   /* the envelope itself */
   .env3d{position:relative;width:min(84vw,340px);aspect-ratio:340/230;border:0;padding:0;background:none;cursor:pointer;perspective:1100px;
     filter:drop-shadow(0 18px 24px rgba(0,0,0,.35)) drop-shadow(0 3px 5px rgba(0,0,0,.2));transition:transform 1.2s cubic-bezier(.3,.7,.3,1) 1.2s}
@@ -1140,10 +1146,10 @@ const T = {
     yourNameHint: "Contoh: Ahmad bin Ali",
     needName: "Sila tulis nama anda.",
     savedLink: "Pautan ini kini khas untuk anda. Buka semula pautan yang sama untuk tukar jawapan.",
-    coverFrom: "Sepucuk warkah daripada", tapOpen: "Sentuh sampul untuk membuka",
+    coverFrom: "Undangan Walimatulurus", tapOpen: "Sentuh sampul untuk membuka",
     dateTitle: "Tarikh", timeTitle: "Masa", tDay: "Ahad", tDate: "31 Januari 2027",
     scheduleTitle: "Atur Cara",
-    dressTitle: "Kod Pakaian", dressCode: "Formal atau Tradisional", dressExamples: "Baju Melayu, baju kurung, baju kemeja, baju batik dan seumpamanya", dressDo: "Digalakkan", dressDoText: "Sebarang warna lain",
+    dressTitle: "Kod Pakaian", dressCode: "Formal atau Tradisional", dressExamples: "Baju Melayu, Baju Kurung, Baju Kemeja, Baju Batik dan seumpamanya", dressDo: "Digalakkan", dressDoText: "Sebarang warna lain",
     dressDont: "Mohon Elakkan", dressDontText: "Putih, biru muda & kuning muda",
     giftTitle: "Hadiah", giftText: "Kehadiran dan doa anda sudah cukup bermakna. Jika ingin memberi hadiah, boleh melalui:",
     giftSoon: "Butiran akan dikongsi tidak lama lagi.", giftBtn: "Lihat Kod QR", saveQr: "Simpan Kod QR", qrHow: "Simpan gambar ini, kemudian muat naik di aplikasi bank anda (DuitNow QR).", copy: "Salin", copied: "Disalin",
@@ -1207,10 +1213,10 @@ const T = {
     yourNameHint: "e.g. Sarah Lee",
     needName: "Please enter your name.",
     savedLink: "This link is now your personal invite. Open the same link again to change your answer.",
-    coverFrom: "A letter from", tapOpen: "Tap the envelope to open",
+    coverFrom: "You're Invited", tapOpen: "Tap the envelope to open",
     dateTitle: "Date", timeTitle: "Time", tDay: "Sunday", tDate: "31 January 2027",
     scheduleTitle: "Programme",
-    dressTitle: "Dress Code", dressCode: "Formal or Traditional", dressExamples: "Baju Melayu, baju kurung, shirts, batik and the like", dressDo: "Do", dressDoText: "Any other colour",
+    dressTitle: "Dress Code", dressCode: "Formal or Traditional", dressExamples: "Baju Melayu, Baju Kurung, Shirts, Batik and the like", dressDo: "Do", dressDoText: "Any other colour",
     dressDont: "Please Avoid", dressDontText: "White, baby blue & baby yellow",
     giftTitle: "Gifts", giftText: "Your presence and prayers mean the most to us. Should you wish to give a gift:",
     giftSoon: "Details will be shared soon.", giftBtn: "View QR Code", saveQr: "Save QR Code", qrHow: "Save this image, then upload it in your banking app (DuitNow QR).", copy: "Copy", copied: "Copied",
