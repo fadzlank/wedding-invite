@@ -136,6 +136,7 @@
 
   fieldset{border:0;margin:0 0 22px;padding:0}
   legend{font-weight:700;margin-bottom:10px;padding:0}
+  legend[data-t="attendQ"]{width:100%;text-align:center}
   .choice{display:grid;gap:10px}
   .choice.two{grid-template-columns:1fr 1fr}
   .opt{position:relative}
@@ -1073,8 +1074,8 @@ const CONFIG = {
   // Atur cara (guest programme)
   schedule: [
     { time: "11:00", ms: "Kehadiran tetamu",  en: "Guests arrive" },
-    { time: "12:30", ms: "Ketibaan pengantin", en: "Arrival of the couple" },
-    { time: "4:00",  ms: "Majlis bersurai",   en: "Event ends" },
+    { time: "12:30", ms: "Ketibaan pengantin", en: "Bride & groom arrive" },
+    { time: "4:00",  ms: "Majlis bersurai",   en: "Reception ends" },
   ],
 
   // Gifts / QR: put your DuitNow QR image at img/qr.png and fill in the bank details ("" = hidden)
@@ -1194,7 +1195,7 @@ const T = {
     saidNo: "Thank you for letting us know.",
     noDetail: "Please keep us in your prayers.",
     paxDetail: (a, c) => `${a} adult${a > 1 ? "s" : ""}` + (c ? `, ${c} child${c > 1 ? "ren" : ""}` : ""),
-    doa: "May Allah bless this union and bring us together in goodness.",
+    doa: "May Allah bless this union and grant us a lifetime of happiness together.",
     notFound: "We couldn't find this invite. Please check the link you received.",
     netErr: "Couldn't save your answer. Check your internet connection and try again.",
     demo: "Preview mode: sample data, nothing is saved.",
@@ -1216,7 +1217,7 @@ const T = {
     coverFrom: "You're Invited", tapOpen: "Tap the envelope to open",
     dateTitle: "Date", timeTitle: "Time", tDay: "Sunday", tDate: "31 January 2027",
     scheduleTitle: "Programme",
-    dressTitle: "Dress Code", dressCode: "Formal or Traditional", dressExamples: "Baju Melayu, Baju Kurung, Shirts, Batik and the like", dressDo: "Do", dressDoText: "Any other colour",
+    dressTitle: "Dress Code", dressCode: "Formal or Traditional", dressExamples: "Baju Melayu, Baju Kurung, Batik Shirt and the like", dressDo: "Feel Free to Wear", dressDoText: "Any other colour",
     dressDont: "Please Avoid", dressDontText: "White, baby blue & baby yellow",
     giftTitle: "Gifts", giftText: "Your presence and prayers mean the most to us. Should you wish to give a gift:",
     giftSoon: "Details will be shared soon.", giftBtn: "View QR Code", saveQr: "Save QR Code", qrHow: "Save this image, then upload it in your banking app (DuitNow QR).", copy: "Copy", copied: "Copied",
