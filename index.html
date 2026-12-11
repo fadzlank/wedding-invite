@@ -94,6 +94,8 @@
   .parents .amp,.couple .amp{font:italic 500 20px/1.4 "Cormorant Garamond",serif;color:#C9A15A}
   .honor{font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}
   .honor:empty{display:none}
+  .honor.big{font-family:"Cormorant SC",serif;font-weight:600;color:var(--rose);letter-spacing:.02em;line-height:1.35;margin:2px 0 14px;white-space:normal}
+  .honor.big span{display:block;white-space:nowrap}
   .couple{margin:6px 0 4px;font:400 31px/1.3 "Pinyon Script",cursive;color:var(--rose)}
   .couple .amp{margin:2px 0}
   .note{margin-top:16px;background:var(--butter-wash);border-radius:var(--radius-sm);padding:12px 14px;color:#5E4A78;font-size:15px}
@@ -1272,6 +1274,19 @@ function render() {
   $("nameField").classList.toggle("hidden", !invite.is_public);
   $("rsvpName").placeholder = t("yourNameHint");
   $("guestName").textContent = shownName;
+  // public BM link: no "Tetamu yang dihormati" on the card, the titles take its place
+  const bigTitles = !!(invite.is_public && t("honorifics"));
+  // public English link: no name line, the sentence just reads "...we cordially invite you to the wedding reception..."
+  const plainYou = invite.is_public && !bigTitles;
+  if (plainYou) document.querySelector('.invite [data-t="inviteLead"]').textContent = t("inviteLead") + " you";
+  $("guestName").classList.toggle("hidden", bigTitles || plainYou);
+  const honorEl = document.querySelector(".invite .honor");
+  honorEl.classList.toggle("big", bigTitles);
+  if (bigTitles) {
+    const parts = t("honorifics").split(" | "), half = Math.ceil(parts.length / 2);
+    honorEl.innerHTML = "";
+    [parts.slice(0, half), parts.slice(half)].forEach(p => { const sp = document.createElement("span"); sp.textContent = p.join(" | "); honorEl.appendChild(sp); });
+  }
   renderGift(); paxLimits(); requestAnimationFrame(fitOneLine);
   $("father").textContent = CONFIG.father; $("mother").textContent = CONFIG.mother;
   $("brideFull").textContent = CONFIG.brideFull; $("groomFull").textContent = CONFIG.groomFull;
@@ -1610,7 +1625,11 @@ function fitOneLine() {
     let fs = 34; el.style.fontSize = fs + "px";
     while (el.scrollWidth > el.parentElement.clientWidth && fs > 22) { fs -= 1; el.style.fontSize = fs + "px"; }
   });
-  document.querySelectorAll(".oneline, .honor").forEach(el => {
+  document.querySelectorAll(".honor.big span").forEach(el => {
+    let fs = 18.5; el.style.fontSize = fs + "px";
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 13) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+  document.querySelectorAll(".oneline, .honor:not(.big)").forEach(el => {
     let fs = el.classList.contains("honor") ? 12.5 : 16; el.style.fontSize = fs + "px";
     while (el.scrollWidth > el.clientWidth + 1 && fs > 9) { fs -= 0.5; el.style.fontSize = fs + "px"; }
   });
