@@ -7,7 +7,7 @@
 <title>Majlis Perkahwinan · Fadzlan & Aydina</title>
 <meta name="description" content="Jemputan Majlis Perkahwinan">
 <meta property="og:title" content="Jemputan Majlis Perkahwinan · Fadzlan & Aydina">
-<meta property="og:description" content="28 Mac 2027 · Shorea Glass Hall, Kajang">
+<meta property="og:description" content="28 Mac 2027 · Kajang, Selangor">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -847,7 +847,7 @@
     <div class="loc" id="loc">
       <h2 data-t="locTitle"></h2>
     <div class="seal-wrap" id="sealed">
-      <div class="seal"><img class="venue-sketch" src="img/venue_sketch.jpg" alt=""></div>
+      <div class="seal"><img class="venue-sketch" src="img/bluepond.jpg" style="object-position:60% 50%" alt=""></div>
       <div class="area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="areaText"></span></div>
       <span class="seal-blur" aria-hidden="true">Dewan ••••• •••••••</span>
       <p class="seal-text" id="sealText"></p>
@@ -1006,7 +1006,7 @@
     <div class="sheet-grip" aria-hidden="true"></div>
     <h3 id="giftSheetTitle" data-t="giftTitle"></h3>
     <img class="qr hidden" id="giftQr" alt="DuitNow QR">
-    <a class="btn primary full hidden" id="giftSave" href="img/qr.png" download="QR-Fadzlan-Aydina.png" data-t="saveQr"></a>
+    <a class="btn primary full hidden" id="giftSave" href="img/qr_fadzlan.png" download="QR-Fadzlan-Aydina.png" data-t="saveQr"></a>
     <p class="hint hidden" id="giftHow" data-t="qrHow"></p>
     <div class="bank hidden" id="giftBank">
       <div class="bank-name" id="giftBankName"></div>
@@ -1050,7 +1050,7 @@ const CONFIG = {
   bride: "Fadzlan",
   groom: "Aydina",
 
-  // The venue is shown to everyone on this page
+  // The venue is shown only after a guest RSVPs "yes"
   venue: { name: "Shorea Glass Hall", address: "Kajang, Selangor",
            waze_url: "https://waze.com/ul?q=Shorea%20Glass%20Hall%20Kajang&navigate=yes",
            maps_url: "https://www.google.com/maps/search/?api=1&query=Shorea+Glass+Hall+Kajang" },
@@ -1077,7 +1077,7 @@ const CONFIG = {
 
   // Gallery photos: put them in a "photos" folder, e.g. ["photos/1.jpg", "photos/2.jpg"]
   // Leave empty to show flower placeholders
-  photos: [],
+  photos: ["photos/1.jpg", "photos/2.jpg", "photos/3.jpg", "photos/4.jpg", "photos/5.jpg", "photos/6.jpg"],
 
   // Atur cara (guest programme)
   schedule: [
@@ -1087,7 +1087,7 @@ const CONFIG = {
   ],
 
   // Gifts / QR: put your DuitNow QR image at img/qr.png and fill in the bank details ("" = hidden)
-  gift: { qr: "img/qr.png", bank: "", accountName: "", accountNo: "" },
+  gift: { qr: "img/qr_fadzlan.png", bank: "", accountName: "", accountNo: "" },
 
   // "Hubungi" contacts (Malaysian numbers, written as you would dial them)
   contacts: [
@@ -1153,7 +1153,7 @@ const T = {
     yourNameHint: "Contoh: Ahmad bin Ali",
     needName: "Sila tulis nama anda.",
     savedLink: "Jawapan anda disimpan di telefon ini. Buka semula pautan ini untuk tukar jawapan.",
-    coverFrom: "Undangan Walimatulurus", tapOpen: "Sentuh sampul untuk membuka",
+    coverFrom: "Undangan Majlis Perkahwinan", tapOpen: "Sentuh sampul untuk membuka",
     dateTitle: "Tarikh", timeTitle: "Masa", tDay: "Ahad", tDate: "28 Mac 2027",
     scheduleTitle: "Atur Cara",
     dressTitle: "Kod Pakaian", dressCode: "Formal atau Tradisional", dressExamples: "Baju Melayu, Baju Kurung, Baju Kemeja, Baju Batik dan seumpamanya", dressDo: "Digalakkan", dressDoText: "Sebarang warna lain",
@@ -1366,7 +1366,7 @@ async function submitRsvp(e) {
   if (!att) { $("err").textContent = t("pickOne"); return; }
   const attending = att.value === "yes";
   
-  const hadVenue = true;
+  const hadVenue = !!invite.venue;
   const myName = $("rsvpName").value.trim();
   if (invite.is_public && !myName) { $("err").textContent = t("needName"); $("rsvpName").focus(); return; }
 
@@ -1381,7 +1381,7 @@ async function submitRsvp(e) {
       const { data, error } = await sb.rpc("tandang_rsvp_save", { p_id: mine && mine.id || null, p_key: mine && mine.key || null,
         p_name: myName, p_attending: attending, p_adults: attending ? adults : 0, p_children: attending ? kids : 0 });
       if (error) throw error;
-      invite = { ...invite, name: myName, attending, adults: attending ? adults : 0, children: attending ? kids : 0 };
+      invite = { ...invite, name: myName, attending, adults: attending ? adults : 0, children: attending ? kids : 0, venue: attending ? CONFIG.venue : null };
       try { localStorage.setItem(MINE, JSON.stringify({ id: data.id, key: data.key, name: myName, attending, adults: invite.adults, children: invite.children })); } catch {}
       justJoined = true;
       if (!$("wishName").value) $("wishName").value = myName;
@@ -1764,9 +1764,9 @@ $("wishForm").addEventListener("submit", async (e) => {
 /* start */
 (async function init() {
   try {
-    invite = { name: "", language: "ms", note: null, is_public: true, attending: null, adults: null, children: null, venue: CONFIG.venue };
+    invite = { name: "", language: "ms", note: null, is_public: true, attending: null, adults: null, children: null, venue: null };
     let mine = null; try { mine = JSON.parse(localStorage.getItem(MINE)); } catch {}
-    if (mine && mine.name) invite = { ...invite, name: mine.name, attending: mine.attending, adults: mine.adults, children: mine.children };
+    if (mine && mine.name) invite = { ...invite, name: mine.name, attending: mine.attending, adults: mine.adults, children: mine.children, venue: mine.attending ? CONFIG.venue : null };
     if (!demo) sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
   } catch {
     lang = params.get("lang") === "en" ? "en" : "ms";
